@@ -228,3 +228,24 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 // اضافي لناف بار
+
+
+
+
+
+
+document.addEventListener("contextmenu", function (event) {
+  event.preventDefault();
+});
+
+document.addEventListener("selectstart", function (event) {
+  if (!event.target.closest("input, textarea, [contenteditable='true']")) {
+    event.preventDefault();
+  }
+});
+
+document.addEventListener("copy", function (event) {
+  if (!event.target.closest("input, textarea, [contenteditable='true']")) {
+    event.preventDefault();
+  }
+});
