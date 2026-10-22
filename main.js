@@ -234,18 +234,32 @@ document.addEventListener("DOMContentLoaded", function () {
 
 
 
-document.addEventListener("contextmenu", function (event) {
-  event.preventDefault();
-});
+(function () {
+  "use strict";
 
-document.addEventListener("selectstart", function (event) {
-  if (!event.target.closest("input, textarea, [contenteditable='true']")) {
-    event.preventDefault();
-  }
-});
+  // تعطيل قائمة كليك يمين
+  document.addEventListener("contextmenu", function (e) {
+    e.preventDefault();
+  }, true);
 
-document.addEventListener("copy", function (event) {
-  if (!event.target.closest("input, textarea, [contenteditable='true']")) {
-    event.preventDefault();
-  }
-});
+  // تعطيل تحديد النصوص خارج حقول الإدخال
+  document.addEventListener("selectstart", function (e) {
+    if (!e.target.closest("input, textarea, [contenteditable='true']")) {
+      e.preventDefault();
+    }
+  }, true);
+
+  // تعطيل النسخ العادي
+  document.addEventListener("copy", function (e) {
+    if (!e.target.closest("input, textarea, [contenteditable='true']")) {
+      e.preventDefault();
+    }
+  }, true);
+
+  // تعطيل قص النصوص
+  document.addEventListener("cut", function (e) {
+    if (!e.target.closest("input, textarea, [contenteditable='true']")) {
+      e.preventDefault();
+    }
+  }, true);
+})();
